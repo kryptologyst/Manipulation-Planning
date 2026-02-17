@@ -1,0 +1,80 @@
+robot:
+  type: "3d"
+  dh_parameters:
+    - a: 0.0
+      alpha: 1.5708
+      d: 0.1625
+      theta: 0.0
+    - a: -0.425
+      alpha: 0.0
+      d: 0.0
+      theta: 0.0
+    - a: -0.3922
+      alpha: 0.0
+      d: 0.0
+      theta: 0.0
+    - a: 0.0
+      alpha: 1.5708
+      d: 0.1333
+      theta: 0.0
+    - a: 0.0
+      alpha: -1.5708
+      d: 0.0997
+      theta: 0.0
+    - a: 0.0
+      alpha: 0.0
+      d: 0.0996
+      theta: 0.0
+  joint_limits:
+    - [-3.14159, 3.14159]
+    - [-1.5708, 1.5708]
+    - [-3.14159, 3.14159]
+    - [-3.14159, 3.14159]
+    - [-1.5708, 1.5708]
+    - [-3.14159, 3.14159]
+
+planning:
+  rrt:
+    max_iterations: 2000
+    step_size: 0.05
+    goal_threshold: 0.05
+    rewire_radius: 0.3
+  chomp:
+    num_waypoints: 30
+    smoothness_weight: 2.0
+    obstacle_weight: 3.0
+    max_iterations: 200
+  trajectory_optimizer:
+    num_segments: 15
+    segment_duration: 0.05
+    smoothness_weight: 2.0
+    obstacle_weight: 2.0
+    velocity_weight: 1.0
+
+collision:
+  link_radius: 0.08
+  end_effector_radius: 0.12
+
+workspace:
+  bounds:
+    x_min: -1.0
+    x_max: 1.0
+    y_min: -1.0
+    y_max: 1.0
+    z_min: -0.5
+    z_max: 1.5
+
+evaluation:
+  num_trials: 100
+  num_obstacles_range: [0, 15]
+
+visualization:
+  figsize: [12, 10]
+  dpi: 100
+  colors:
+    robot: "blue"
+    obstacles: "red"
+    path: "green"
+    start: "green"
+    goal: "red"
+    end_effector: "orange"

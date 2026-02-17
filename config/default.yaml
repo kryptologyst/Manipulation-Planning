@@ -1,0 +1,50 @@
+robot:
+  type: "2d"
+  link_lengths: [3.0, 2.0]
+  joint_limits:
+    - [-3.14159, 3.14159]
+    - [-3.14159, 3.14159]
+
+planning:
+  rrt:
+    max_iterations: 1000
+    step_size: 0.1
+    goal_threshold: 0.1
+    rewire_radius: 0.5
+  chomp:
+    num_waypoints: 20
+    smoothness_weight: 1.0
+    obstacle_weight: 1.0
+    max_iterations: 100
+  trajectory_optimizer:
+    num_segments: 10
+    segment_duration: 0.1
+    smoothness_weight: 1.0
+    obstacle_weight: 1.0
+    velocity_weight: 1.0
+
+collision:
+  link_radius: 0.05
+  end_effector_radius: 0.1
+
+workspace:
+  bounds:
+    x_min: -5.0
+    x_max: 5.0
+    y_min: -5.0
+    y_max: 5.0
+
+evaluation:
+  num_trials: 50
+  num_obstacles_range: [0, 10]
+
+visualization:
+  figsize: [10, 8]
+  dpi: 100
+  colors:
+    robot: "blue"
+    obstacles: "red"
+    path: "green"
+    start: "green"
+    goal: "red"
+    end_effector: "orange"
